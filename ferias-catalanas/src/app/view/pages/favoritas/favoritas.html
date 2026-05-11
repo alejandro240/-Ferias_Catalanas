@@ -1,0 +1,20 @@
+<section class="favoritas">
+	<div class="cabecera">
+		<h2>Ferias preferidas</h2>
+		<button (click)="borrarFavoritas()">Borrar preferidas</button>
+	</div>
+
+	@if (feriasFavoritas.length > 0) {
+		<ul class="lista">
+			@for (feria of feriasFavoritas; track feria.activityId) {
+				<li class="item">
+					<h3>{{ feria.activityName }}</h3>
+					  <p>{{ feria.municipalityName }} - {{ feria.date }}</p>
+					  <p>{{ feria.fieldName }} - {{ feria.sectorName }}</p>
+				</li>
+			}
+		</ul>
+	} @else {
+		<p class="aviso">Aun no tienes ferias preferidas guardadas.</p>
+	}
+</section>

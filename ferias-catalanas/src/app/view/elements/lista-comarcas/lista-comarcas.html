@@ -1,0 +1,13 @@
+<div class="lista-comarcas">
+	<button class="opcion" (click)="onMostrarTodas()">Todas las comarcas</button>
+
+	<ul>
+		@for (comarca of comarcas(); track comarca) {
+			<li>
+				<button class="opcion" (click)="onSeleccionarComarca(comarca)">
+					{{ comarca }}
+				</button>
+			</li>
+		}
+	</ul>
+</div>

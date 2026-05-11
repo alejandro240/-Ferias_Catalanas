@@ -1,0 +1,21 @@
+
+.lista-comarcas {
+	padding: 8px;
+	min-height: 320px;
+}
+
+.lista-comarcas ul {
+	list-style: none;
+	padding: 0;
+	margin: 8px 0 0;
+}
+
+.opcion {
+	width: 100%;
+	text-align: left;
+	border: 1px solid #cfcfcf;
+	background: #ffffff;
+	padding: 6px 8px;
+	margin-bottom: 6px;
+	cursor: pointer;
+}

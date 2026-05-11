@@ -1,0 +1,27 @@
+
+.inicio {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.columna {
+	flex: 1;
+}
+
+.columna h2 {
+	margin: 0 0 6px;
+	font-size: 1rem;
+}
+
+.acciones {
+	margin-top: 8px;
+}
+
+.acciones button {
+	margin-right: 6px;
+	border: 1px solid #cfcfcf;
+	background: #ffffff;
+	padding: 4px 6px;
+	cursor: pointer;
+}

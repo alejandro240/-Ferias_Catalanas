@@ -1,0 +1,49 @@
+
+.favoritas {
+	padding: 10px;
+	margin-top: 8px;
+}
+
+.cabecera {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.cabecera h2 {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.cabecera button {
+	border: 1px solid #cfcfcf;
+	background: #ffffff;
+	padding: 4px 6px;
+	cursor: pointer;
+}
+
+.lista {
+	list-style: none;
+	padding: 0;
+	margin: 8px 0 0;
+}
+
+.item {
+	border: 1px solid #cfcfcf;
+	padding: 6px 8px;
+	margin-bottom: 6px;
+}
+
+.item h3 {
+	margin: 0 0 4px;
+	font-size: 1rem;
+}
+
+.item p {
+	margin: 0;
+}
+
+.aviso {
+	margin: 8px 0 0;
+}

@@ -1,0 +1,25 @@
+<section class="inicio">
+	<div class="columna">
+		<h2>Comarcas</h2>
+		<app-lista-comarcas
+			[comarcas]="comarcas"
+			(seleccionar)="onSeleccionarComarca($event)"
+		></app-lista-comarcas>
+	</div>
+
+	<div class="columna">
+		<h2>Ferias</h2>
+		<app-lista-ferias
+			[ferias]="ferias"
+			[comarca]="comarcaSeleccionada"
+			[favoritas]="idsFavoritas"
+			(alternarFavorita)="onAlternarFavorita($event)"
+		></app-lista-ferias>
+
+		<div class="acciones">
+			<button (click)="guardarFavoritas()">Guardar preferidas</button>
+			<button (click)="cargarFavoritas()">Cargar preferidas</button>
+			<button (click)="borrarFavoritas()">Borrar preferidas</button>
+		</div>
+	</div>
+</section>

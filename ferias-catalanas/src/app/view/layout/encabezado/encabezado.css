@@ -1,0 +1,13 @@
+
+.encabezado {
+	padding: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.nav {
+	display: flex;
+	gap: 12px;
+}

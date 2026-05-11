@@ -1,0 +1,27 @@
+<div class="lista-ferias">
+	@if (comarca()) {
+		<p class="resumen">Comarca seleccionada: {{ etiquetaComarca }}</p>
+		<ul class="ferias">
+			@for (feria of feriasFiltradas; track feria.activityId) {
+				<li class="feria">
+					<div class="info">
+						<h3>{{ feria.activityName }}</h3>
+						<p>{{ feria.municipalityName }} - {{ feria.date }}</p>
+						<p>{{ feria.fieldName }} - {{ feria.sectorName }}</p>
+					</div>
+					<div class="acciones">
+						<button (click)="onAlternarFavorita(feria.activityId)">
+							@if (esFavorita(feria)) {
+								Quitar de preferidas
+							} @else {
+								Agregar a preferidas
+							}
+						</button>
+					</div>
+				</li>
+			}
+		</ul>
+	} @else {
+		<p class="aviso">Elige una comarca para ver las ferias.</p>
+	}
+</div>
