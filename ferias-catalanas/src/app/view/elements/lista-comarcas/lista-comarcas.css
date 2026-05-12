@@ -1,21 +1,32 @@
 
 .lista-comarcas {
-	padding: 8px;
+	padding: 10px;
 	min-height: 320px;
+	border: 1px solid var(--parchment-edge);
+	background: rgba(255, 255, 255, 0.55);
+	border-radius: 8px;
 }
 
 .lista-comarcas ul {
 	list-style: none;
 	padding: 0;
-	margin: 8px 0 0;
+	margin: 10px 0 0;
 }
 
 .opcion {
 	width: 100%;
 	text-align: left;
-	border: 1px solid #cfcfcf;
-	background: #ffffff;
-	padding: 6px 8px;
-	margin-bottom: 6px;
+	border: 1px solid var(--parchment-edge);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(231, 211, 171, 0.75));
+	padding: 8px 10px;
+	margin-bottom: 8px;
 	cursor: pointer;
+	border-radius: 6px;
+	transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.opcion:hover {
+	border-color: var(--gold);
+	box-shadow: 0 10px 18px -14px var(--shadow);
+	transform: translateY(-1px);
 }

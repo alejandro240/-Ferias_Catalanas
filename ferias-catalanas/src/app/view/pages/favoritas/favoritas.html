@@ -1,7 +1,9 @@
 <section class="favoritas">
 	<div class="cabecera">
-		<h2>Ferias preferidas</h2>
-		<button (click)="borrarFavoritas()">Borrar preferidas</button>
+		<h2>Ferias favoritas</h2>
+		<div class="acciones">
+			<button (click)="borrarFavoritas()">Borrar favoritas</button>
+		</div>
 	</div>
 
 	@if (feriasFavoritas.length > 0) {
@@ -15,6 +17,6 @@
 			}
 		</ul>
 	} @else {
-		<p class="aviso">Aun no tienes ferias preferidas guardadas.</p>
+		<p class="aviso">Aun no tienes ferias favoritas guardadas.</p>
 	}
 </section>

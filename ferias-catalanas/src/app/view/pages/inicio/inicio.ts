@@ -47,6 +47,7 @@ export class Inicio {
     } else {
       this._idsFavoritas = this._idsFavoritas.filter((id) => id !== activityId);
     }
+
     this.guardarFavoritas();
   }
 
