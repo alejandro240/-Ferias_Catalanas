@@ -11,13 +11,18 @@ import { ListaFerias } from '../../elements/lista-ferias/lista-ferias';
   styleUrl: './inicio.css',
 })
 export class Inicio {
+  // Listado completo de ferias.
   public ferias: any[] = CATALAN_FAIRS;
+  // Comarca seleccionada para filtrar la lista.
   public comarcaSeleccionada: string = '';
 
+  // Cache de comarcas unicas para el selector.
   private _comarcas: string[] = this.obtenerComarcasUnicas();
+  // Ids de favoritas guardadas en LocalStorage.
   private _idsFavoritas: string[] = [];
 
   constructor() {
+    // Carga favoritas al iniciar.
     this.cargarFavoritas();
   }
 
@@ -30,10 +35,12 @@ export class Inicio {
   }
 
   public onSeleccionarComarca(comarca: string): void {
+    // Actualiza el filtro actual.
     this.comarcaSeleccionada = comarca;
   }
 
   public onAlternarFavorita(activityId: string): void {
+    // Agrega o quita un id de favoritas.
     let existe = false;
     for (let i = 0; i < this._idsFavoritas.length; i++) {
       if (this._idsFavoritas[i] === activityId) {
@@ -52,10 +59,12 @@ export class Inicio {
   }
 
   public guardarFavoritas(): void {
+    // Guarda favoritas.
     localStorage.setItem('FERIAS_FAVORITAS', JSON.stringify(this._idsFavoritas));
   }
 
   public cargarFavoritas(): void {
+    // Restaura favoritas desde LocalStorage.
     const tmp = localStorage.getItem('FERIAS_FAVORITAS');
     if (tmp != null) {
       this._idsFavoritas = JSON.parse(tmp);
@@ -63,11 +72,13 @@ export class Inicio {
   }
 
   public borrarFavoritas(): void {
+    // Borra favoritas.
     localStorage.removeItem('FERIAS_FAVORITAS');
     this._idsFavoritas = [];
   }
 
   private obtenerComarcasUnicas(): string[] {
+    // Genera una lista unica de comarcas desde las ferias.
     const regiones: string[] = [];
     for (let i = 0; i < this.ferias.length; i++) {
       const region = this.ferias[i].regionName;

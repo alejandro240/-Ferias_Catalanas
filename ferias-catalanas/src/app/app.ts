@@ -9,4 +9,5 @@ import { Encabezado } from './view/layout/encabezado/encabezado';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
+// Layout raiz: encabezado + paginas enrutadas.
 export class App {}

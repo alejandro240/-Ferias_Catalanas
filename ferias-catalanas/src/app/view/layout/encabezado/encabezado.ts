@@ -7,4 +7,5 @@ import { RouterModule } from '@angular/router';
   templateUrl: './encabezado.html',
   styleUrl: './encabezado.css',
 })
+// Barra de navegacion superior.
 export class Encabezado {}
