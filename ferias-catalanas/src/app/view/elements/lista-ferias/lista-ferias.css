@@ -44,6 +44,12 @@
 	margin: 0;
 }
 
+.acciones {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
 .acciones button {
-	margin-top: 8px;
+	margin-top: 0;
 }

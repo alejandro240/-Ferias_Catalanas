@@ -13,10 +13,32 @@
 					<h3>{{ feria.activityName }}</h3>
 					  <p>{{ feria.municipalityName }} - {{ feria.date }}</p>
 					  <p>{{ feria.fieldName }} - {{ feria.sectorName }}</p>
+					  <div class="acciones-item">
+						  <button (click)="onVerDetalle(feria)">Ver detalles</button>
+						  <button (click)="onQuitarFavorita(feria.activityId)">Quitar de favoritas</button>
+					  </div>
 				</li>
 			}
 		</ul>
 	} @else {
 		<p class="aviso">Aun no tienes ferias favoritas guardadas.</p>
+	}
+
+	@if (feriaDetalle) {
+		<div class="detalle-modal">
+			<section class="detalle">
+				<div class="detalle-cabecera">
+					<h3>Detalles de la feria</h3>
+					<button (click)="cerrarDetalle()">Cerrar</button>
+				</div>
+				<ul class="detalle-lista">
+					@for (detalle of detallesDeFeria(feriaDetalle); track detalle.key) {
+						<li>
+							<strong>{{ detalle.key }}</strong>: {{ detalle.value }}
+						</li>
+					}
+				</ul>
+			</section>
+		</div>
 	}
 </section>

@@ -13,6 +13,8 @@ export class ListaFerias {
   public favoritas: InputSignal<string[]> = input<string[]>([]);
   // Emite un id para alternar favorita.
   public alternarFavorita: OutputEmitterRef<string> = output();
+  // Emite la feria para mostrar detalles.
+  public verDetalle: OutputEmitterRef<any> = output();
 
   public get feriasFiltradas(): any[] {
     // Filtra ferias por comarca.
@@ -46,5 +48,10 @@ export class ListaFerias {
   public onAlternarFavorita(activityId: string): void {
     // Notifica al padre para alternar favorita.
     this.alternarFavorita.emit(activityId);
+  }
+
+  public onVerDetalle(feria: any): void {
+    // Notifica al padre para mostrar detalles.
+    this.verDetalle.emit(feria);
   }
 }

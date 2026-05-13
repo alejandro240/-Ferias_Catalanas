@@ -14,10 +14,29 @@
 			[comarca]="comarcaSeleccionada"
 			[favoritas]="idsFavoritas"
 			(alternarFavorita)="onAlternarFavorita($event)"
+			(verDetalle)="onVerDetalle($event)"
 		></app-lista-ferias>
 
 		<div class="acciones">
 			<button (click)="borrarFavoritas()">Borrar favoritas</button>
 		</div>
+
+		@if (feriaDetalle) {
+			<div class="detalle-modal">
+				<section class="detalle">
+					<div class="detalle-cabecera">
+						<h3>Detalles de la feria</h3>
+						<button (click)="cerrarDetalle()">Cerrar</button>
+					</div>
+					<ul class="detalle-lista">
+						@for (detalle of detallesDeFeria(feriaDetalle); track detalle.key) {
+							<li>
+								<strong>{{ detalle.key }}</strong>: {{ detalle.value }}
+							</li>
+						}
+					</ul>
+				</section>
+			</div>
+		}
 	</div>
 </section>

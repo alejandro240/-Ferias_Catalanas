@@ -15,6 +15,8 @@ export class Inicio {
   public ferias: any[] = CATALAN_FAIRS;
   // Comarca seleccionada para filtrar la lista.
   public comarcaSeleccionada: string = '';
+  // Feria seleccionada para ver detalles.
+  public feriaDetalle: any | null = null;
 
   // Cache de comarcas unicas para el selector.
   private _comarcas: string[] = this.obtenerComarcasUnicas();
@@ -58,6 +60,16 @@ export class Inicio {
     this.guardarFavoritas();
   }
 
+  public onVerDetalle(feria: any): void {
+    // Muestra detalles de la feria seleccionada.
+    this.feriaDetalle = feria;
+  }
+
+  public cerrarDetalle(): void {
+    // Oculta el panel de detalles.
+    this.feriaDetalle = null;
+  }
+
   public guardarFavoritas(): void {
     // Guarda favoritas.
     localStorage.setItem('FERIAS_FAVORITAS', JSON.stringify(this._idsFavoritas));
@@ -75,6 +87,56 @@ export class Inicio {
     // Borra favoritas.
     localStorage.removeItem('FERIAS_FAVORITAS');
     this._idsFavoritas = [];
+  }
+
+  public detallesDeFeria(feria: any): { key: string; value: string }[] {
+    // Convierte el objeto en pares etiqueta-valor para la vista.
+    const campos: { key: string; label: string }[] = [
+      { key: 'activityName', label: 'Feria' },
+      { key: 'regionName', label: 'Comarca' },
+      { key: 'municipalityName', label: 'Poblacion' },
+      { key: 'date', label: 'Fecha' },
+      { key: 'location', label: 'Lugar' },
+      { key: 'fieldName', label: 'Ambito' },
+      { key: 'sectorName', label: 'Sector' },
+      { key: 'products', label: 'Productos' },
+      { key: 'periodicityName', label: 'Periodicidad' },
+      { key: 'firstYear', label: 'Anio inicio' },
+      { key: 'organizerName', label: 'Organizador' },
+      { key: 'organizerAddress', label: 'Direccion' },
+      { key: 'organizerPhone', label: 'Telefono' },
+      { key: 'organizerFax', label: 'Fax' },
+      { key: 'email', label: 'Email' },
+      { key: 'web', label: 'Web' },
+      { key: 'nexhibitors', label: 'Expositores' },
+      { key: 'nvisitors', label: 'Visitantes' },
+      { key: 'surface', label: 'Superficie' },
+      { key: 'iniDate', label: 'Fecha inicio' },
+      { key: 'endDate', label: 'Fecha fin' }
+    ];
+
+    const detalles: { key: string; value: string }[] = [];
+    for (const campo of campos) {
+      const value = this.formatearValor(feria[campo.key]);
+      if (value !== '') {
+        detalles.push({ key: campo.label, value });
+      }
+    }
+
+    return detalles;
+  }
+
+  private formatearValor(value: any): string {
+    if (value === null || value === undefined) {
+      return '';
+    }
+    if (Array.isArray(value)) {
+      return value.length ? JSON.stringify(value) : '';
+    }
+    if (typeof value === 'object') {
+      return JSON.stringify(value);
+    }
+    return String(value);
   }
 
   private obtenerComarcasUnicas(): string[] {
